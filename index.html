@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Beauty Studio — Beautician & Makeup Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" data-view="public">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">Aura <em>Beauty</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services" class="nav-link" data-scroll="services">Services</a>
+        <a href="#portfolio" class="nav-link" data-scroll="portfolio">Portfolio</a>
+        <a href="#about" class="nav-link" data-scroll="about">About</a>
+        <a href="#contact" class="nav-link" data-scroll="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <!-- Dynamically populated by app.js based on auth state -->
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC WEBSITE VIEW ==================== -->
+  <main id="view-public" class="view active">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Luxury Bridal & Beauty Studio</span>
+          <h1>Timeless Glamour, <em>Crafted</em> for Your Glow</h1>
+          <p class="hero-subtitle">
+            Bespoke bridal makeup, editorial styling, and advanced skincare treatments tailored to celebrate your natural beauty.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" onclick="openBookingModal()">Book Appointment</button>
+            <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>8+</strong><span>Years Experience</span></div>
+            <div class="stat"><strong>1,200+</strong><span>Happy Brides</span></div>
+            <div class="stat"><strong>4.9★</strong><span>Client Rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card main-card">
+            <div class="hero-art">
+              <div class="art-circle"></div>
+              <div class="art-badge">Bridal & Editorial</div>
+              <p class="art-quote">“Radiance begins with confidence and expert artistry.”</p>
+              <span class="art-author">— Aura Beauty Studio</span>
+            </div>
+          </div>
+          <div class="floating-pill pill-top">
+            <span class="dot"></span> Accepting Bridal Bookings 2026–27
+          </div>
+          <div class="floating-pill pill-bottom">
+            <strong>HD & Airbrush</strong><br /><small>Long-wear luxury finish</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Menu</span>
+          <h2>Signature Beauty & Makeup Services</h2>
+          <p>Curated treatments using premium, skin-friendly international products.</p>
+        </div>
+
+        <div class="filter-bar" id="serviceFilters">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="Bridal">Bridal</button>
+          <button class="filter-btn" data-category="Party">Party Makeup</button>
+          <button class="filter-btn" data-category="Skincare">Skincare</button>
+          <button class="filter-btn" data-category="Hair">Hair & Styling</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="section section-alt" id="portfolio">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Lookbook</span>
+          <h2>Bridal & Editorial Portfolio</h2>
+          <p>A glimpse into our favorite transformations and signature looks.</p>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <div class="about-monogram">AB</div>
+          <p class="about-note">Certified Makeup Artist & Clinical Aesthetician</p>
+        </div>
+        <div class="about-content">
+          <span class="eyebrow">Why Choose Aura</span>
+          <h2>Artistry Backed by Skin Science</h2>
+          <p>
+            Every look starts with healthy, prepped skin. Whether you are walking down the aisle, attending a gala, or treating yourself to a rejuvenating facial, our team delivers personalized care in a calm, hygienic studio.
+          </p>
+          <ul class="check-list">
+            <li>100% authentic, dermatologist-tested luxury cosmetics</li>
+            <li>Personalized skin prep & shade-matching consultations</li>
+            <li>On-venue bridal styling & dedicated trial sessions</li>
+            <li>Easy online booking with live status tracking in your User Panel</li>
+          </ul>
+          <div class="about-actions">
+            <button class="btn btn-primary" onclick="openAuthModal('login')">Access User Panel</button>
+            <button class="btn btn-ghost" onclick="openAuthModal('login')">Super Admin Login →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Visit Us</span>
+          <h2>Get in Touch</h2>
+          <p>Have a question about bridal packages or group bookings? Reach out anytime.</p>
+          <div class="contact-info">
+            <div class="info-item"><strong>Studio:</strong> 24 Rose Avenue, Luxury Plaza, Suite 302</div>
+            <div class="info-item"><strong>Phone:</strong> +91 98765 43210</div>
+            <div class="info-item"><strong>Email:</strong> hello@aurabeautystudio.com</div>
+            <div class="info-item"><strong>Hours:</strong> Tue – Sun, 10:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+        <form class="card contact-form" id="contactForm">
+          <h3>Send a Quick Message</h3>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" required placeholder="e.g. Priya Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Phone or Email</label>
+            <input type="text" required placeholder="priya@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="3" required placeholder="Tell us about your event date & look..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">Aura <em>Beauty</em></span>
+        </div>
+        <p>© 2026 Aura Beauty Studio. All rights reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== USER PANEL VIEW ==================== -->
+  <section id="view-user" class="view dashboard-view">
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="role-badge user-badge">User Panel</span>
+          <h3 id="userSidebarName">Client</h3>
+          <small id="userSidebarEmail">client@example.com</small>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="side-link active" data-user-tab="bookings">My Bookings</button>
+          <button class="side-link" data-user-tab="book-new">Book Appointment</button>
+          <button class="side-link" data-user-tab="profile">My Profile</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="side-link" onclick="switchView('public')">← Back to Website</button>
+          <button class="side-link danger" onclick="logout()">Logout</button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <!-- Tab: My Bookings -->
+        <div class="dash-tab active" id="user-tab-bookings">
+          <div class="dash-header">
+            <div>
+              <h2>My Appointments</h2>
+              <p>Track your upcoming and past beauty sessions.</p>
+            </div>
+            <button class="btn btn-primary" onclick="switchUserTab('book-new')">+ New Booking</button>
+          </div>
+          <div class="stats-row" id="userStatsRow"></div>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="userBookingsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Book New -->
+        <div class="dash-tab" id="user-tab-book-new">
+          <div class="dash-header">
+            <div>
+              <h2>Book a New Appointment</h2>
+              <p>Choose your service, preferred date, and time slot.</p>
+            </div>
+          </div>
+          <form class="card form-card" id="userBookingForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Select Service</label>
+                <select id="userBookService" required></select>
+              </div>
+              <div class="form-group">
+                <label>Preferred Date</label>
+                <input type="date" id="userBookDate" required />
+              </div>
+              <div class="form-group">
+                <label>Preferred Time</label>
+                <select id="userBookTime" required>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="02:30 PM">02:30 PM</option>
+                  <option value="04:30 PM">04:30 PM</option>
+                  <option value="06:30 PM">06:30 PM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="userBookPhone" required placeholder="+91 98765 00000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notes / Preferences (Optional)</label>
+              <textarea id="userBookNotes" rows="3" placeholder="Skin type, bridal outfit color, allergies, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Confirm Booking Request</button>
+          </form>
+        </div>
+
+        <!-- Tab: Profile -->
+        <div class="dash-tab" id="user-tab-profile">
+          <div class="dash-header">
+            <div>
+              <h2>My Profile</h2>
+              <p>Update your personal contact details.</p>
+            </div>
+          </div>
+          <form class="card form-card" id="userProfileForm">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="profName" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="profEmail" disabled />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="profPhone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SUPER ADMIN PANEL VIEW ==================== -->
+  <section id="view-admin" class="view dashboard-view">
+    <div class="dashboard-layout">
+      <aside class="sidebar sidebar-admin">
+        <div class="sidebar-header">
+          <span class="role-badge admin-badge">Super Panel</span>
+          <h3>Aura Admin</h3>
+          <small id="adminSidebarEmail">admin@aurabeauty.com</small>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="side-link active" data-admin-tab="overview">Overview</button>
+          <button class="side-link" data-admin-tab="bookings">Manage Bookings</button>
+          <button class="side-link" data-admin-tab="services">Services & Pricing</button>
+          <button class="side-link" data-admin-tab="users">Users</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="side-link" onclick="switchView('public')">← Back to Website</button>
+          <button class="side-link danger" onclick="logout()">Logout</button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <!-- Tab: Overview -->
+        <div class="dash-tab active" id="admin-tab-overview">
+          <div class="dash-header">
+            <div>
+              <h2>Super Admin Overview</h2>
+              <p>Live summary of your studio bookings, services, and clients.</p>
+            </div>
+          </div>
+          <div class="stats-row" id="adminStatsRow"></div>
+          <div class="card table-card">
+            <h3 class="card-title">Recent Bookings</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRecentTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Manage Bookings -->
+        <div class="dash-tab" id="admin-tab-bookings">
+          <div class="dash-header">
+            <div>
+              <h2>Manage All Bookings</h2>
+              <p>Approve, complete, or cancel client appointment requests.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Services -->
+        <div class="dash-tab" id="admin-tab-services">
+          <div class="dash-header">
+            <div>
+              <h2>Services & Pricing</h2>
+              <p>Add or remove services displayed on the public website.</p>
+            </div>
+          </div>
+          <form class="card form-card mb-24" id="adminAddServiceForm">
+            <h3 class="card-title">Add New Service</h3>
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Service Title</label>
+                <input type="text" id="srvTitle" required placeholder="e.g. Royal Bridal HD" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="srvCategory">
+                  <option value="Bridal">Bridal</option>
+                  <option value="Party">Party</option>
+                  <option value="Skincare">Skincare</option>
+                  <option value="Hair">Hair</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="srvPrice" required min="100" placeholder="15000" />
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <input type="text" id="srvDuration" required placeholder="3 hrs" />
+              </div>
+              <div class="form-group span-2">
+                <label>Short Description</label>
+                <input type="text" id="srvDesc" required placeholder="Luxury HD makeup with hairstyling & draping." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Add Service</button>
+          </form>
+
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminServicesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Users -->
+        <div class="dash-tab" id="admin-tab-users">
+          <div class="dash-header">
+            <div>
+              <h2>Registered Users</h2>
+              <p>View all clients and admin accounts.</p>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('authModal')">×</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Login</button>
+        <button class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form active">
+        <h3>Welcome Back</h3>
+        <p class="muted">Sign in to access your User Panel or Super Admin Panel.</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+        <div class="demo-box">
+          <small>Quick Demo Login (for preview):</small>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-sm btn-outline" onclick="demoLogin('user')">Demo User</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="demoLogin('super_admin')">Demo Super Admin</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form">
+        <h3>Create User Account</h3>
+        <p class="muted">Book appointments and track your status online.</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" required placeholder="e.g. Ananya Verma" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" required placeholder="ananya@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="signupPhone" required placeholder="+91 98765 00000" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" required minlength="4" placeholder="Create password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK BOOKING MODAL ==================== -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('bookingModal')">×</button>
+      <h3>Book Your Appointment</h3>
+      <p class="muted">Select a service and time. You can track it in your User Panel.</p>
+      <form id="quickBookForm">
+        <div class="form-group">
+          <label>Service</label>
+          <select id="qbService" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="qbDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="qbTime" required>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="02:30 PM">02:30 PM</option>
+              <option value="04:30 PM">04:30 PM</option>
+              <option value="06:30 PM">06:30 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="qbName" required placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="qbPhone" required placeholder="+91 98765 00000" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Request Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
