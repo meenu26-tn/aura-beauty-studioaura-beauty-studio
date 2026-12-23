@@ -1,17 +1,17 @@
 :root {
-  --bg: #fdfaf7;
+  --bg: #f6f9fc;
   --surface: #ffffff;
-  --surface-alt: #f7efe8;
-  --text: #221d1a;
-  --muted: #6e635b;
-  --accent: #b86f6b;
-  --accent-dark: #94524f;
-  --gold: #c8a26a;
-  --border: #eadfd6;
+  --surface-alt: #eaf1f8;
+  --text: #16202e;
+  --muted: #5a6a7e;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --gold: #c9a86c;
+  --border: #d8e3ef;
   --danger: #b83b3b;
   --success: #2f7d5b;
   --warning: #b87d28;
-  --shadow: 0 12px 32px rgba(34, 29, 26, 0.08);
+  --shadow: 0 12px 32px rgba(22, 32, 46, 0.09);
   --radius: 16px;
 }
 
@@ -53,7 +53,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(253, 250, 247, 0.92);
+  background: rgba(246, 249, 252, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -210,7 +210,7 @@ a {
 /* ===== HERO ===== */
 .hero {
   padding: 72px 0 88px;
-  background: radial-gradient(circle at top right, #f4e2d8 0%, transparent 55%);
+  background: radial-gradient(circle at top right, #dbeafe 0%, transparent 55%);
 }
 
 .hero-grid {
@@ -278,7 +278,7 @@ a {
 }
 
 .main-card {
-  background: linear-gradient(155deg, #2d221f 0%, #5c3a37 60%, #b86f6b 100%);
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
   color: #fff;
   border-radius: 28px;
   padding: 56px 36px;
